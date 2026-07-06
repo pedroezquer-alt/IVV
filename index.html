@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wine Bottle — Interactive 3D</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!--
+    Import map: loads Three.js and its addons (OrbitControls) as native ES modules
+    directly from a CDN. No bundler / npm build step required.
+    To change the Three.js version, edit the version number in both URLs below.
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- The 3D scene renders into this canvas host -->
+  <div id="scene-container"></div>
+
+  <!-- Loading indicator, hidden once the scene is ready -->
+  <div id="loading">Loading…</div>
+
+  <!-- First-visit hint. Shown on load, removed once any popup is first opened. -->
+  <div id="hint" class="hint">
+    <span class="hint-dot" aria-hidden="true"></span>
+    Cliquez sur le texte de l’étiquette pour en savoir plus
+  </div>
+
+  <!-- Zoom controls (in addition to mouse wheel / trackpad / pinch) -->
+  <div id="zoom-controls">
+    <button id="zoom-in" aria-label="Zoom in">+</button>
+    <button id="zoom-out" aria-label="Zoom out">&minus;</button>
+  </div>
+
+  <!-- Popup modal (hidden by default). Populated dynamically from hotspot config. -->
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+      <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </div>
+
+  <!-- Entry point. type="module" enables the import map above. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
